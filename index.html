@@ -1,0 +1,201 @@
+<!doctype html>
+
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kakashi - Personal Site</title>
+  <style>
+    :root{
+      --bg:#080808;          /* koyu siyah */
+      --bg-2:#0f0f0f;        /* açık siyah */
+      --card:#0d0d0d;
+      --text:#eaeaea;        /* beyaz/gri */
+      --muted:#b3b3b3;
+      --accent:#6ee7b7;      /* hafif canlı accent */
+      --glass: rgba(255,255,255,0.03);
+    }[data-theme="light"]{
+  --bg: #fbfbfb;
+  --bg-2:#ffffff;
+  --card:#f6f7f9;
+  --text:#0b0b0b;
+  --muted:#4b4b4b;
+  --accent:#0b74ff;
+  --glass: rgba(0,0,0,0.03);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background:linear-gradient(180deg,var(--bg),var(--bg-2));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+.container{max-width:1000px;margin:0 auto;padding:28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600;font-size:14px}
+.brand{font-weight:800;letter-spacing:0.6px}
+
+.hero{display:grid;grid-template-columns:1fr;gap:18px;padding:48px 0}
+.headline{font-size:30px;font-weight:800}
+.sub{color:var(--muted);margin-top:6px}
+.cta{margin-top:14px}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#8ddfbf);color:#020202;font-weight:700;text-decoration:none}
+
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));padding:20px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,0.4);}
+
+.row{display:flex;gap:18px;flex-wrap:wrap}
+.about,.projects{flex:1 1 480px}
+
+.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.proj{padding:12px;border-radius:10px;background:var(--card)}
+.proj h4{margin:0 0 6px 0}
+.tags{font-size:12px;color:var(--muted)}
+
+.skills{margin-top:12px}
+.skill{margin-bottom:10px}
+.skill .name{font-size:13px;color:var(--muted);margin-bottom:6px}
+.bar{height:10px;background:rgba(255,255,255,0.06);border-radius:8px;overflow:hidden}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,0.06));}
+
+footer{margin-top:36px;padding:24px;text-align:center;color:var(--muted)}
+
+/* responsive */
+@media (max-width:720px){
+  .container{padding:18px}
+  .headline{font-size:22px}
+  .project-grid{grid-template-columns:1fr}
+  nav a{margin-left:10px;font-size:13px}
+  header{gap:8px}
+}
+
+/* theme toggle */
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;background:var(--glass);padding:6px;border-radius:999px}
+.theme-toggle button{background:none;border:0;color:var(--text);font-weight:700;cursor:pointer}
+
+/* contact */
+form{display:flex;flex-direction:column;gap:10px}
+input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:var(--text)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Kakashi — <span style="font-weight:600">Personal Site</span></div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="theme-toggle" role="group" aria-label="tema">
+          <button id="themeBtn">🌓</button>
+        </div>
+      </div>
+    </header><main class="hero">
+  <section class="card">
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <div class="headline">Hello, I'm <strong>Kakashi</strong>.</div>
+        <div class="sub">I build exceptional and accessible digital experiences for the web. AI &amp; Game dev enthusiast.</div>
+
+        <div class="cta">
+          <a class="btn" href="#projects">View My Work</a>
+          <a class="btn" style="margin-left:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);font-weight:700" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div style="width:140px;height:140px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.06));display:flex;align-items:center;justify-content:center;">
+        <div style="text-align:center">
+          <div style="font-weight:800;font-size:20px">K</div>
+          <div style="color:var(--muted);font-size:12px">Web & Game Dev</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="card about">
+    <h3>About Me</h3>
+    <p style="color:var(--muted)">Developer based in Türkiye. Passionate about AI, web and game dev. I enjoy building projects that are user-friendly, performant and visually appealing.</p>
+
+    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+      <div style="min-width:120px;padding:12px;background:var(--card);border-radius:10px">5+ Years<br><small style="color:var(--muted)">Experience</small></div>
+      <div style="min-width:120px;padding:12px;background:var(--card);border-radius:10px">20+ Projects<br><small style="color:var(--muted)">Completed</small></div>
+      <div style="min-width:120px;padding:12px;background:var(--card);border-radius:10px">Open Source<br><small style="color:var(--muted)">Contributions</small></div>
+    </div>
+  </section>
+
+  <section id="projects" class="card projects">
+    <h3>Projects</h3>
+    <div class="project-grid">
+      <article class="proj">
+        <h4>AI-Powered Recommender</h4>
+        <div class="tags">PyTorch · FastAPI · React</div>
+      </article>
+      <article class="proj">
+        <h4>Portfolio Website</h4>
+        <div class="tags">Next.js · Tailwind · Framer Motion</div>
+      </article>
+      <article class="proj">
+        <h4>Computer Vision App</h4>
+        <div class="tags">YOLO · OpenCV · WebRTC</div>
+      </article>
+      <article class="proj">
+        <h4>Real-time Chat</h4>
+        <div class="tags">Socket.io · React</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="card" style="flex-basis:100%">
+    <h3>Skills</h3>
+    <div class="skills">
+      <div class="skill"><div class="name">Python <span style="float:right;color:var(--muted)">98%</span></div><div class="bar"><i style="width:98%"></i></div></div>
+      <div class="skill"><div class="name">JavaScript <span style="float:right;color:var(--muted)">75%</span></div><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="skill"><div class="name">React / Next.js <span style="float:right;color:var(--muted)">85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="card" style="flex-basis:100%">
+    <h3>Contact</h3>
+    <form onsubmit="event.preventDefault();alert('Form gönderimi demo: eposta: '+document.getElementById('email').value)">
+      <input id="name" placeholder="Your name" />
+      <input id="email" placeholder="Your email" />
+      <textarea id="message" rows="4" placeholder="Message..."></textarea>
+      <button class="btn" type="submit" style="width:180px">Send Message</button>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 Kakashi — Built with ❤️ · Dark & Light theme
+</footer>
+
+  </div>  <script>
+    // theme handling: remembers choice in localStorage
+    (function(){
+      const root = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      const saved = localStorage.getItem('theme');
+      if(saved==='light') document.documentElement.setAttribute('data-theme','light');
+      btn.addEventListener('click',()=>{
+        const current = document.documentElement.getAttribute('data-theme');
+        if(current==='light'){
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme','dark');
+        } else {
+          document.documentElement.setAttribute('data-theme','light');
+          localStorage.setItem('theme','light');
+        }
+      });
+    })();
+  </script></body>
+</html>
